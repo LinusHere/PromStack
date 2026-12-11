@@ -1,0 +1,29 @@
+groups:
+  - name: node-alerts
+    rules:
+      - alert: InstanceDown
+        expr: up{job="node"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "实例下线：{{ $labels.instance }}"
+          description: "Prometheus 连续 1 分钟无法抓取 {{ $labels.instance }}"
+
+      - alert: HighCPUUsage
+        expr: 100 - avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU 使用率过高：{{ $labels.instance }}"
+          description: "CPU 使用率当前为 {{ $value | printf \"%.2f\" }}%"
+
+      - alert: HighMemoryUsage
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "内存使用率过高：{{ $labels.instance }}"
+          description: "内存使用率当前为 {{ $value | printf \"%.2f\" }}%"

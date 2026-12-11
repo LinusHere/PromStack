@@ -1,3 +1,4 @@
+
 # Prometheus + Grafana 监控部署实战
 
 基于 Docker Compose 的一站式主机监控方案，包含**指标采集 → 存储 → 可视化 → 告警**完整链路。开箱即用，适合作为 Linux 服务器监控的落地模板。
@@ -176,7 +177,9 @@ docker compose logs -f prometheus
 - 修改 Grafana 默认密码，改用环境变量或 Docker secret 注入，不要明文写在 compose 里。
 - 不要将 9090 / 9093 / 3000 直接暴露到公网，建议前置 Nginx 并开启鉴权与 TLS。
 - Grafana 已设置 `GF_USERS_ALLOW_SIGN_UP: "false"`，关闭自助注册。
-# PromStack
-# PromStack
-# PromStack
-# PromStack
+
+
+
+
+
+
