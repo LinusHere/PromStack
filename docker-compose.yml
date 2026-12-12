@@ -3,6 +3,10 @@ services:
     image: prom/prometheus:v3.13.7
     container_name: prometheus
     restart: unless-stopped
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.enable-lifecycle"
     ports:
       - "9090:9090"
     volumes:
