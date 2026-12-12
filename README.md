@@ -124,11 +124,13 @@ docker compose ps
 
 ### 告警规则（node_alerts.yml）
 
-| 告警名 | 触发条件 | 持续时间 | 级别 |
-| --- | --- | --- | --- |
-| `InstanceDown` | `up{job="node"} == 0` | 1m | critical |
-| `HighCPUUsage` | CPU 使用率 > 85%（1 - idle 5m 均值） | 5m | warning |
-| `HighMemoryUsage` | 内存使用率 > 90%（`MemAvailable` / `MemTotal`） | 5m | warning |
+- 可用性 1 条‌：NodeDown，up{job="node"} == 0 持续 2 分钟触发，severity 为 critical
+- CPU 5 条‌：高负载、iowait、steal、负载饱和、长期低负载
+- 内存 5 条‌：可用内存不足、缺页压力、Swap 占用、OOM Kill、长期低负载
+- 磁盘 9 条‌：空间与 inode 不足、24 小时写满预测、IO 繁忙与饱和、读写延迟、设备错误
+- 网络 5 条‌：入/出向带宽、收发包错误率、Bond 降级
+- 系统 11 条‌：fd 耗尽、conntrack、时钟偏移、systemd 服务崩溃、textfile 采集错误
+- 硬件 6 条‌：温度告警、EDAC 内存错误、软 RAID 故障
 
 `for` 字段用于抑制抖动，避免瞬时尖刺触发告警。
 
