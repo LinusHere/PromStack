@@ -122,7 +122,7 @@ docker compose ps
 - `rule_files` 挂载 `/etc/prometheus/rules/*.yml`，目录内新增规则文件后重启生效。
 - `alerting` 中指向 `alertmanager:9093`，通过 compose 内部 DNS 访问。
 
-### 告警规则（node_alerts.yml）
+### 告警规则（prometheus/rules/node-exporter-alert-rules.yml）
 
 - 可用性 1 条‌：NodeDown，up{job="node"} == 0 持续 2 分钟触发，severity 为 critical
 - CPU 5 条‌：高负载、iowait、steal、负载饱和、长期低负载
