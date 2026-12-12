@@ -138,7 +138,7 @@ docker compose ps
 - 按 `alertname` + `instance` 分组：`group_wait 30s` 聚合、`group_interval 5m`、`repeat_interval 12h` 重复提醒。
 - 抑制规则：同一 `instance` 上存在 `critical` 告警时，屏蔽其 `warning` 告警，避免重复打扰。
 
-> **使用前必改**：`receivers` 中的 `http://your-webhook.example.com/...` 是占位地址，请替换为企业微信/钉钉/飞书机器人或自建接收服务。
+> **使用前必改**：1.`global`和`email_configs`中smtp和email相关的参数替换成自己实际的邮箱配置；2.`receivers` 中的 `http://your-webhook.example.com/...` 是占位地址，请替换为企业微信/钉钉/飞书机器人或自建接收服务。
 
 ### Grafana 自动化配置
 
