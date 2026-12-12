@@ -1,7 +1,7 @@
 global:
   resolve_timeout: 5m
   smtp_smarthost: 'smtp.163.com:465'   # 服务器+端口 需完整给出
-  smtp_from: 'abc@163.com'
+  smtp_from: 'abc@163.com'             # 发件人邮箱
   smtp_auth_username: 'abc@163.com'
   smtp_auth_password: 'WWdNLW78m9PXD'   # 授权码，不是登录密码
   smtp_require_tls: false                    # 465 SSL 可设 false；587 STARTTLS 设 true
@@ -23,7 +23,7 @@ receivers:
         send_resolved: true
   - name: 'email-critical'
     email_configs:
-      - to: 'nkwhx@qq.com'
+      - to: 'abc@qq.com'   # 收件人邮箱
         send_resolved: true
 
 inhibit_rules:
