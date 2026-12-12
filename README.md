@@ -152,6 +152,9 @@ docker compose ps
 # 校验 Prometheus 配置与规则语法
 docker exec prometheus promtool check config /etc/prometheus/prometheus.yml
 
+# 重载Prometheus配置（在容器外改了Prometheus配置后）
+curl -X POST http://localhost:9090/-/reload
+
 # 校验 Alertmanager 配置
 docker exec alertmanager amtool check-config /etc/alertmanager/alertmanager.yml
 
